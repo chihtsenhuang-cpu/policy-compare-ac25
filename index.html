@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保單轉換對比（主約版）　舊保單 vs 新保單</title>
+<style>
+  :root{
+    --bg:#f5f4f0;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --ink-soft:#52606d;
+    --line:#e3e0d8;
+    --old:#9a6a3a;        /* 舊保單：沉穩琥珀 */
+    --old-soft:#f3ebe1;
+    --new:#0f766e;        /* 新保單：穩健青綠 */
+    --new-soft:#e3f3f0;
+    --good:#15803d;
+    --twd:#8a94a6;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px;}
+
+  /* ===== 標題 ===== */
+  header.top{margin-bottom:8px;}
+  .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--new);font-weight:700;margin:0 0 8px;}
+  h1{font-size:30px;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:.01em;}
+  .lede{font-size:16px;color:var(--ink-soft);margin:0;max-width:62ch;}
+
+  /* ===== 匯率列 ===== */
+  .rate-bar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;margin:22px 0 30px;box-shadow:var(--shadow);font-size:14px;
+  }
+  .rate-bar label{font-weight:700;color:var(--ink);}
+  .rate-bar input{
+    width:84px;padding:7px 10px;font-size:15px;font-weight:700;color:var(--new);
+    border:1.5px solid var(--line);border-radius:8px;text-align:center;
+  }
+  .rate-bar input:focus{outline:none;border-color:var(--new);}
+  .rate-bar .hint{color:var(--twd);font-size:13px;}
+
+  /* ===== 對比卡 ===== */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:680px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card.old{border-top:5px solid var(--old);}
+  .card.new{border-top:5px solid var(--new);}
+  .card .tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;
+    padding:4px 10px;border-radius:999px;margin-bottom:6px;align-self:flex-start;
+  }
+  .card.old .tag{background:var(--old-soft);color:var(--old);}
+  .card.new .tag{background:var(--new-soft);color:var(--new);}
+  .card h2{font-size:20px;margin:0 0 18px;font-weight:800;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;
+    gap:12px;padding:11px 0;border-top:1px dashed var(--line);}
+  .row:first-of-type{border-top:none;}
+  .row .k{font-size:14px;color:var(--ink-soft);flex-shrink:0;}
+  .row .v{text-align:right;font-weight:700;font-size:15px;}
+  .row.big .v{font-size:18px;}
+  .money{white-space:nowrap;}
+  .twd{display:block;font-size:12px;font-weight:600;color:var(--twd);margin-top:1px;}
+  .sub{font-size:12.5px;color:var(--twd);font-weight:500;}
+
+  /* ===== 卡片底部強調區塊 ===== */
+  .climax{margin-top:auto;border-radius:12px;padding:16px 18px;text-align:center;}
+  .climax-wrap{margin-top:18px;}
+  .climax.old{background:var(--old-soft);border:1.5px solid #e3c9a8;}
+  .climax.new{background:var(--new-soft);border:1.5px solid #a9ddd5;}
+  .climax-lab{font-size:13px;font-weight:700;letter-spacing:.04em;}
+  .climax.old .climax-lab{color:var(--old);}
+  .climax.new .climax-lab{color:var(--new);}
+  .climax-num{font-size:30px;font-weight:800;margin-top:4px;line-height:1.15;}
+  .climax.old .climax-num{color:var(--old);}
+  .climax.new .climax-num{color:var(--new);}
+  .climax-num .twd{font-size:13px;font-weight:600;margin-top:2px;}
+
+  /* ===== 重點橫幅 ===== */
+  .banner{
+    margin:30px 0;background:linear-gradient(135deg,#0f766e,#115e59);
+    color:#fff;border-radius:18px;padding:26px 24px;box-shadow:var(--shadow);
+  }
+  .banner h3{margin:0 0 18px;font-size:16px;font-weight:700;letter-spacing:.04em;opacity:.92;}
+  .banner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:680px){.banner-grid{grid-template-columns:1fr;gap:14px;}}
+  .stat .num{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:.01em;}
+  .stat .num small{font-size:17px;font-weight:700;}
+  .stat .lab{font-size:13.5px;opacity:.9;margin-top:4px;}
+  .stat .twd{color:rgba(255,255,255,.78);}
+
+  /* ===== 區塊通用 ===== */
+  section.block{margin:34px 0;}
+  .block h3.title{font-size:18px;font-weight:800;margin:0 0 4px;}
+  .block p.desc{font-size:14px;color:var(--ink-soft);margin:0 0 18px;}
+
+  /* ===== 解約金流向 ===== */
+  .flow{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;}
+  .flow .node{
+    flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px;box-shadow:var(--shadow);
+  }
+  .flow .node .lab{font-size:13px;color:var(--ink-soft);margin-bottom:6px;}
+  .flow .node .amt{font-size:22px;font-weight:800;}
+  .flow .node.from .amt{color:var(--old);}
+  .flow .node.to .amt{color:var(--new);}
+  .flow .node.diff .amt{color:var(--good);}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:var(--new);font-weight:800;}
+  @media(max-width:680px){.flow .arrow{transform:rotate(90deg);}}
+
+  /* ===== 里程碑 ===== */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  @media(max-width:680px){.timeline{grid-template-columns:repeat(2,1fr);}}
+  .yr{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 10px;text-align:center;box-shadow:var(--shadow);}
+  .yr.high{border-bottom:4px solid var(--new);}
+  .yr.goal{border-bottom:4px solid var(--good);background:var(--new-soft);}
+  .yr .y{font-size:12px;color:var(--twd);font-weight:700;}
+  .yr .a{font-size:16px;font-weight:800;margin-top:4px;}
+  .yr .a .twd{font-size:10.5px;}
+  .yr .note{font-size:11px;color:var(--good);font-weight:700;margin-top:5px;}
+
+  /* ===== 結論 ===== */
+  .note-box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--new);
+    border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);}
+  .note-box ul{margin:0;padding-left:20px;}
+  .note-box li{margin:8px 0;font-size:14.5px;}
+  .note-box li b{color:var(--new);}
+  .reminder{background:var(--old-soft);border:1px solid #ead9c4;border-radius:12px;
+    padding:16px 20px;margin-top:16px;font-size:13.5px;color:#6b4f2e;}
+  .reminder b{color:var(--old);}
+  .reminder + .reminder{margin-top:12px;}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--twd);line-height:1.6;}
+
+  @media print{
+    body{background:#fff;}
+    .rate-bar{display:none;}
+    .card,.flow .node,.yr,.note-box{box-shadow:none;}
+    .banner{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">保單健診建議</p>
+    <h1>只繳 3 年，<br>第 7 年起守住 50 萬美金保障</h1>
+    <p class="lede">您目前的舊保單還要再繳 13 年，另有墊繳款待處理。若解約轉換到這份只繳 3 年的新保單（純主約），未來實際支出大幅降低；保額在第 7 年起達 50 萬美金並永久維持、之後不必再繳費。下方為兩種選擇的並排對比。</p>
+  </header>
+
+  <div class="rate-bar">
+    <label for="rate">美金兌台幣匯率</label>
+    <input id="rate" type="number" value="32.0" step="0.1" min="1">
+    <span class="hint">調整這裡，下方所有台幣換算會即時更新。</span>
+  </div>
+
+  <!-- 並排對比 -->
+  <div class="cards">
+    <div class="card old">
+      <span class="tag">選擇一</span>
+      <h2>維持舊保單</h2>
+      <div class="row"><span class="k">身故保額</span><span class="v"><span class="money" data-usd="500000"></span><span class="sub">需繳到第 20 年維持</span></span></div>
+      <div class="row"><span class="k">剩餘繳費年期</span><span class="v">13 年<span class="sub">（已繳 7 年／共 20 年）</span></span></div>
+      <div class="row"><span class="k">每年保費</span><span class="v"><span class="money" data-usd="12659"></span></span></div>
+      <div class="row big"><span class="k">未來保費合計</span><span class="v"><span class="money" data-usd="164567"></span><span class="sub">13 年 × 12,659</span></span></div>
+      <div class="row"><span class="k">墊繳款待處理</span><span class="v"><span class="money" data-usd="29869"></span><span class="sub">續留會持續滾息</span></span></div>
+      <div class="climax-wrap" style="margin-top:auto;">
+        <div class="climax old">
+          <div class="climax-lab">未來總負擔</div>
+          <div class="climax-num"><span class="money" data-usd="194436"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card new">
+      <span class="tag">選擇二　建議</span>
+      <h2>解約轉換新保單（純主約）</h2>
+      <div class="row"><span class="k">身故保額</span><span class="v"><span class="money" data-usd="500000"></span><span class="sub">第 7 年起不低於此（前 6 年累積中）</span></span></div>
+      <div class="row"><span class="k">繳費年期</span><span class="v">3 年</span></div>
+      <div class="row"><span class="k">主約保費（3年期）</span><span class="v"><span class="money" data-usd="34995"></span><span class="sub">每年・3 年付清</span></span></div>
+      <div class="row big"><span class="k">3 年保費合計</span><span class="v"><span class="money" data-usd="104985"></span></span></div>
+      <div class="row"><span class="k">解約金抵充</span><span class="v"><span class="money" data-usd="34976" data-sign="−"></span><span class="sub">舊保單淨領回，直接轉入</span></span></div>
+      <div class="climax-wrap" style="margin-top:auto;">
+        <div class="climax new">
+          <div class="climax-lab">未來實際支出（已扣解約金）</div>
+          <div class="climax-num"><span class="money" data-usd="70009"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重點橫幅 -->
+  <div class="banner">
+    <h3>轉換後，您實際得到的</h3>
+    <div class="banner-grid">
+      <div class="stat">
+        <div class="num">少繳 <small>10</small> 年</div>
+        <div class="lab">繳費年期 13 年 → 3 年</div>
+      </div>
+      <div class="stat">
+        <div class="num">少支出 <span class="money" data-usd="94558"></span></div>
+        <div class="lab">未來保費 164,567 → 70,009</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="money" data-usd="500000"></span></div>
+        <div class="lab">第 7 年起達標、永久維持</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解約金流向 -->
+  <section class="block">
+    <h3 class="title">解約金怎麼用？幾乎完全打平新保單第一年</h3>
+    <p class="desc">舊保單解約淨領回的金額，直接拿來繳新保單第一年保費，您第一年幾乎不必再掏錢。</p>
+    <div class="flow">
+      <div class="node from">
+        <div class="lab">舊保單解約金（淨領回）</div>
+        <div class="amt"><span class="money" data-usd="34976"></span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node to">
+        <div class="lab">新保單第一年保費</div>
+        <div class="amt"><span class="money" data-usd="34995"></span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node diff">
+        <div class="lab">您第一年只需補足</div>
+        <div class="amt"><span class="money" data-usd="19"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 繳費與保額里程碑 -->
+  <section class="block">
+    <h3 class="title">繳費與保額里程碑</h3>
+    <p class="desc">保費只繳前 3 年；第 4 年起免再繳費；第 7 年起保額達 50 萬美金並永久維持。</p>
+    <div class="timeline">
+      <div class="yr high"><div class="y">第 1 年</div><div class="a"><span class="money" data-usd="34995"></span></div><div class="note">解約金抵充・只補 19</div></div>
+      <div class="yr high"><div class="y">第 2 年</div><div class="a"><span class="money" data-usd="34995"></span></div></div>
+      <div class="yr high"><div class="y">第 3 年</div><div class="a"><span class="money" data-usd="34995"></span></div><div class="note">繳費結束</div></div>
+      <div class="yr goal"><div class="y">第 7 年起</div><div class="a"><span class="money" data-usd="500000"></span></div><div class="note">保額達標・永久維持</div></div>
+    </div>
+  </section>
+
+  <!-- 結論 -->
+  <section class="block">
+    <h3 class="title">為什麼建議轉換</h3>
+    <div class="note-box">
+      <ul>
+        <li><b>年期更短：</b>從還要繳 13 年縮短為只繳 3 年，3 年後即免再繳費。</li>
+        <li><b>未來支出更少：</b>舊保單未來還要繳 <span class="money" data-usd="164567"></span>；新保單扣掉解約金後，未來實際只需 <span class="money" data-usd="70009"></span>，<b>少支出約 <span class="money" data-usd="94558"></span></b>。</li>
+        <li><b>第 7 年起守住 50 萬：</b>保額 <span class="money" data-usd="500000"></span> 自第 7 年起達標並永久維持，且之後不必再繳費；舊保單則要一路繳到第 20 年才繳完。</li>
+        <li><b>一併解決墊繳：</b>舊保單 <span class="money" data-usd="29869"></span> 的墊繳款若續留會持續滾息、侵蝕保價與保障；解約轉換時一次結清，不再累積。</li>
+      </ul>
+    </div>
+    <div class="reminder">
+      <b>過渡期提醒：</b>轉換後前 6 年身故保額仍在累積、會低於您目前舊保單的 50 萬，要到第 7 年起才達 50 萬。若這段過渡期的保障缺口是您的顧慮，請與顧問一併評估（例如以其他方式補足這幾年的缺口）。
+    </div>
+    <div class="reminder">
+      <b>誠實提醒：</b>舊保單已繳的 7 年保費（<span class="money" data-usd="88613"></span>）屬於已投入的成本，無論是否轉換都無法取回，不應成為「捨不得換」的理由。決策重點放在「往後」哪一條路更划算。
+    </div>
+  </section>
+
+  <footer>
+    本表所有金額以美金（USD）為基準，台幣（NTD）為依您輸入匯率即時換算之參考值，僅供說明用途，實際金額以保單條款、保險公司核保與最終契約為準。新保單保額為逐年累積、第 7 年起達 50 萬美金之示意；墊繳款利息、解約相關費用與新保單核保結果可能影響實際數字，請以正式建議書與保單文件為準。
+  </footer>
+
+</div>
+
+<script>
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const rateEl = document.getElementById('rate');
+  function render(){
+    const rate = parseFloat(rateEl.value) || 0;
+    document.querySelectorAll('[data-usd]').forEach(el=>{
+      const usd = parseFloat(el.dataset.usd);
+      const sign = el.dataset.sign || '';
+      const twd = rate ? `<span class="twd">≈ NT$${fmt(usd*rate)}</span>` : '';
+      el.innerHTML = `${sign}US$${fmt(usd)}${twd}`;
+    });
+  }
+  rateEl.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>
