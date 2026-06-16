@@ -209,15 +209,15 @@
     <h3>轉換後，您實際得到的</h3>
     <div class="banner-grid">
       <div class="stat">
-        <div class="num">少繳 <small>10</small> 年</div>
+        <div class="num">少繳 10 年</div>
         <div class="lab">繳費年期 13 年 → 3 年</div>
       </div>
       <div class="stat">
-        <div class="num">少支出 <span class="money" data-usd="94558"></span></div>
-        <div class="lab">未來保費 164,567 → 70,009</div>
+        <div class="num">少支出 <span class="money" data-usd="124427" data-no-twd></span></div>
+        <div class="lab">未來支付 194,436 → 70,009</div>
       </div>
       <div class="stat">
-        <div class="num"><span class="money" data-usd="500000"></span></div>
+        <div class="num"><span class="money" data-usd="500000" data-no-twd></span></div>
         <div class="lab">第 7 年起達標、永久維持</div>
       </div>
     </div>
@@ -263,7 +263,7 @@
     <div class="note-box">
       <ul>
         <li><b>年期更短：</b>從還要繳 13 年縮短為只繳 3 年，3 年後即免再繳費。</li>
-        <li><b>未來支出更少：</b>舊保單未來還要繳 <span class="money" data-usd="164567"></span>；新保單扣掉解約金後，未來實際只需 <span class="money" data-usd="70009"></span>，<b>少支出約 <span class="money" data-usd="94558"></span></b>。</li>
+        <li><b>未來支出更少：</b>舊保單未來總支付 <span class="money" data-usd="194436"></span>（含墊繳）；新保單扣掉解約金後，未來實際只需 <span class="money" data-usd="70009"></span>，<b>少支出約 <span class="money" data-usd="124427"></span></b>。</li>
         <li><b>第 7 年起守住 50 萬：</b>保額 <span class="money" data-usd="500000"></span> 自第 7 年起達標並永久維持，且之後不必再繳費；舊保單則要一路繳到第 20 年才繳完。</li>
         <li><b>一併解決墊繳：</b>舊保單 <span class="money" data-usd="29869"></span> 的墊繳款若續留會持續滾息、侵蝕保價與保障；解約轉換時一次結清，不再累積。</li>
       </ul>
@@ -290,7 +290,7 @@
     document.querySelectorAll('[data-usd]').forEach(el=>{
       const usd = parseFloat(el.dataset.usd);
       const sign = el.dataset.sign || '';
-      const twd = rate ? `<span class="twd">≈ NT$${fmt(usd*rate)}</span>` : '';
+      const twd = (rate && !el.hasAttribute('data-no-twd')) ? `<span class="twd">≈ NT$${fmt(usd*rate)}</span>` : '';
       el.innerHTML = `${sign}US$${fmt(usd)}${twd}`;
     });
   }
